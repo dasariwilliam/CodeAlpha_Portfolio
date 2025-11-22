@@ -1,0 +1,147 @@
+/* Global */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0b0f19;
+  color: #e4e4e4;
+}
+
+/* ---------------- NAVBAR ---------------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+
+  background: rgba(12, 15, 25, 0.35);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  transition: background 0.4s ease, padding 0.3s ease;
+}
+
+nav.scrolled {
+  background: rgba(12, 15, 25, 0.9);
+  padding: 12px 40px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 25px;
+}
+
+nav ul li a {
+  color: #e4e4e4;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+nav ul li a:hover {
+  color: #00eaff;
+  transform: translateY(-2px);
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #00eaff;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* ---------------- SECTIONS ---------------- */
+.section {
+  padding: 120px 40px;
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+/* ---------------- HOME / HERO ---------------- */
+.home {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #141a2b, #1d2440, #0b0f19);
+  color: #ffffff;
+
+  animation-delay: 0.2s;
+}
+
+/* CTA Button */
+.home .btn {
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #00eaff, #8d42ff);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 25px;
+  letter-spacing: 0.7px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home .btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 10px 25px rgba(0, 234, 255, 0.4);
+}
+
+/* ---------------- OTHER SECTIONS ---------------- */
+.about,
+.contact {
+  background: #111827;
+  color: #cdd3df;
+}
+
+/* ---------------- PROJECT GRID ---------------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.project-card {
+  padding: 25px;
+  border-radius: 15px;
+  background: #1a2337;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  transform: translateY(25px);
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover Glow */
+.project-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(0, 234, 255, 0.25);
+}
+
+/* Fade-in Animation triggered by JS */
